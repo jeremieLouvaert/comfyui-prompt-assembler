@@ -58,6 +58,8 @@ class PromptAssembler:
     def assemble(self, separator, custom_separator=", ", **kwargs):
         # Resolve separator
         if separator == "custom":
+            if custom_separator is None:
+                custom_separator = ""
             sep = custom_separator
         else:
             sep = self.SEPARATOR_MAP.get(separator, ", ")
@@ -67,7 +69,7 @@ class PromptAssembler:
         debug_lines = []
 
         for i in range(1, self.NUM_SLOTS + 1):
-            prompt_val = kwargs.get(f"prompt_{i}", "")
+            prompt_val = kwargs.get(f"prompt_{i}") or ""
             enabled = kwargs.get(f"enable_{i}", True)
 
             status = "ON" if enabled else "OFF"
@@ -142,13 +144,15 @@ class PromptAssemblerCompact:
 
     def assemble(self, separator, custom_separator=", ", **kwargs):
         if separator == "custom":
+            if custom_separator is None:
+                custom_separator = ""
             sep = custom_separator
         else:
             sep = self.SEPARATOR_MAP.get(separator, ", ")
 
         active_parts = []
         for i in range(1, self.NUM_SLOTS + 1):
-            prompt_val = kwargs.get(f"prompt_{i}", "")
+            prompt_val = kwargs.get(f"prompt_{i}") or ""
             enabled = kwargs.get(f"enable_{i}", True)
             if enabled and prompt_val and prompt_val.strip():
                 active_parts.append(prompt_val.strip())
@@ -215,9 +219,11 @@ class PromptAssemblerWeighted:
         raw_parts = []
 
         for i in range(1, self.NUM_SLOTS + 1):
-            prompt_val = kwargs.get(f"prompt_{i}", "")
+            prompt_val = kwargs.get(f"prompt_{i}") or ""
             enabled = kwargs.get(f"enable_{i}", True)
             weight = kwargs.get(f"weight_{i}", 1.0)
+            if weight is None:
+                weight = 1.0
 
             if enabled and prompt_val and prompt_val.strip():
                 clean = prompt_val.strip()

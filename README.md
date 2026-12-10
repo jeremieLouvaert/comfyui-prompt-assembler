@@ -15,7 +15,7 @@ The full-featured version.
 |---|---|
 | **Inputs** | 8 optional string inputs (`prompt_1` … `prompt_8`) |
 | **Toggles** | 8 boolean switches (`enable_1` … `enable_8`), ON by default |
-| **Separator** | `comma + space`, `newline`, `space`, `period + space`, or `custom` |
+| **Separator** | `comma + space`, `newline` (inserts a blank line, `\n\n`), `space`, `period + space`, or `custom` |
 | **Outputs** | `assembled_prompt` (the final string) + `debug_info` (slot status summary) |
 
 ### Prompt Assembler Compact (4 slots)
